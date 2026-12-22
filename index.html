@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>CBC LEARN - Topic Page</title>
+<style>
+  @viewport{width:device-width; initial scale: 1.0;}
+  html { -webkit-text-size-adjust: 100%;}
+  <style>
+<style>
+  *{box-sizing:border-box;font-family:Arial,sans-serif}
+  body{margin:0;background:#f4f6f8;padding-bottom:80px}
+  .topbar{background:#0f766e;color:white;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+  .topbar b{font-size:15px}
+  .points{background:#facc15;color:#000;padding:5px 10px;border-radius:20px;font-size:13px;font-weight:bold}
+  .container{padding:12px}
+  .topic-select{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;font-size:15px;background:white}
+  .video-box{background:#111;color:white;border-radius:14px;height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;margin-top:12px}
+  .video-box span{font-size:42px}
+  .video-box p{margin:6px 0 0;font-size:13px;opacity:.8}
+  .controls{display:flex;gap:8px;margin-top:10px}
+  .controls button{flex:1;padding:11px;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
+  .btn-green{background:#0f766e;color:white}
+  .btn-white{background:white;border:1px solid #ddd!important}
+  .btn-yellow{background:#facc15}
+  .tabs{display:flex;gap:8px;margin:14px 0}
+  .tabs button{flex:1;padding:11px;border:none;border-radius:10px;background:#e5e7eb;font-weight:bold;cursor:pointer}
+  .tabs button.active{background:#0f766e;color:white}
+  .card{background:white;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .card h3{margin:0 0 8px}
+  .card ul{margin:0;padding-left:18px;line-height:1.7}
+  .quiz-opt{width:100%;text-align:left;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;background:white;cursor:pointer;font-size:15px}
+  .quiz-opt.correct{background:#dcfce7;border-color:#16a34a}
+  .quiz-opt.wrong{background:#fee2e2;border-color:#dc2626}
+  .badge{display:inline-block;background:#fef3c7;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin:2px}
+  .locked{background:#fff7ed;border:1px dashed #f59e0b;padding:12px;border-radius:12px;text-align:center}
+  .pay-btn{width:100%;padding:14px;background:#16a34a;color:white;border:none;border-radius:12px;font-size:16px;font-weight:bold;margin-top:10px}
+  .hidden{display:none}
+  #confetti{font-size:28px;text-align:center;display:none}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <b>← CBC LEARN</b>
+  <span class="points">⭐ <span id="points">120</span> 🔥 <span id="streak">3</span></span>
+</div>
+
+<div class="container">
+  <select id="topicSelect" class="topic-select" onchange="loadTopic()">
+    <option value="G10-BIO-001">G10-BIO-001 - Cell Structure</option>
+    <option value="G10-BIO-002">G10-BIO-002 - Photosynthesis</option>
+    <option value="G10-BIO-003">G10-BIO-003 - Digestive System</option>
+    <option value="G10-BIO-004">G10-BIO-004 - Respiration</option>
+    <option value="G10-BIO-005">G10-BIO-005 - Ecosystems & Food Webs</option>
+  </select>
+
+  <div class="video-box">
+    <span>▶️</span>
+    <b id="videoTitle">G10-BIO-001 - Cell Structure</b>
+    <p>Animated Whiteboard Video • 3:30 mins<br>Replace this box with your AI video file</p>
+  </div>
+
+  <div class="controls">
+    <button class="btn-white" onclick="alert('Paused')">⏸️ Pause</button>
+    <button class="btn-white" onclick="toggleLang()">EN | SW</button>
+    <button class="btn-white" onclick="alert('Downloaded for offline!')">⬇️ Download</button>
+  </div>
+
+  <div class="tabs">
+    <button id="tabNotes" class="active" onclick="showTab('notes')">📝 Notes</button>
+    <button id="tabQuiz" onclick="showTab('quiz')">🎮 Quiz</button>
+    <button id="tabTutor" onclick="showTab('tutor')">👩‍🏫 Tutor</button>
+  </div>
+
+  <div id="confetti">🎉 Correct! +20 Points 🎉</div>
+
+  <!-- NOTES -->
+  <div id="notesCard" class="card">
+    <h3>📝 Notes - <span id="notesCode">G10-BIO-001</span></h3>
+    <ul id="notesList"></ul>
+    <div style="margin-top:10px">
+      <span class="badge">🏆 Biology Star</span>
+      <span class="badge">🔥 3 Day Streak</span>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quizCard" class="card hidden">
+    <h3>🎮 Quiz - <span id="quizCode">G10-BIO-001</span></h3>
+    <p><b id="quizQ"></b></p>
+    <div id="quizOpts"></div>
+    <p id="quizFeedback" style="font-weight:bold"></p>
+    <button class="btn-yellow" style="width:100%;padding:12px;border:none;border-radius:10px;font-weight:bold" onclick="nextQuiz()">Next Question →</button>
+  </div>
+
+  <!-- TUTOR -->
+  <div id="tutorCard" class="card hidden">
+    <h3>👩‍🏫 Ask Tutor - <span id="tutorCode">G10-BIO-001</span></h3>
+    <div class="locked">
+      <b>Basic Plan (KES 200)</b><br>
+      You have videos + quizzes. Tutor is for Premium.<br>
+      <button class="pay-btn" onclick="upgrade()">Upgrade to Premium - KES 350/month</button>
+      <p style="font-size:12px">M-Pesa Till: Ask admin for Till Number</p>
+    </div>
+    <div style="margin-top:12px">
+      <button class="btn-green" style="width:100%;padding:12px;border:none;border-radius:10px" onclick="askWhatsApp()">💬 Ask via WhatsApp (Premium)</button>
+      <button class="btn-white" style="width:100%;padding:12px;border-radius:10px;margin-top:8px" onclick="alert('Tutor Email: tutor@cbc-learn.co.ke')">📧 Email Tutor</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const TOPICS = {
+  "G10-BIO-001": {
+    title: "G10-BIO-001 - Cell Structure",
+    notes: ["Cell = Building Block of Life","Nucleus = Boss - Controls everything","Mitochondria = Power - Gives energy","Membrane = Gate - Controls entry","Plant cell has Chloroplast + Big Vacuole"],
+    quiz: [
+      {q:"Which part controls the cell?", opts:["Mitochondria","Nucleus","Membrane"], ans:1},
+      {q:"Which part gives energy?", opts:["Nucleus","Mitochondria","Vacuole"], ans:1},
+      {q:"Which part is only in plant cell?", opts:["Nucleus","Chloroplast","Membrane"], ans:1}
+    ]
+  },
+  "G10-BIO-002": {
+    title: "G10-BIO-002 - Photosynthesis",
+    notes: ["PHOTO = Light, SYNTHESIS = Making","Needs: Sunlight + Water + CO2","Happens in Chloroplast in Leaf","Produces: Glucose + Oxygen","You give CO2, Plant gives Oxygen"],
+    quiz: [
+      {q:"Photosynthesis happens in?", opts:["Root","Leaf","Stem"], ans:1},
+      {q:"Plant needs which gas?", opts:["Oxygen","CO2","Nitrogen"], ans:1},
+      {q:"Product for humans?", opts:["Glucose","Oxygen","Water"], ans:1}
+    ]
+  },
+  "G10-BIO-003": {
+    title: "G10-BIO-003 - Digestive System",
+    notes: ["Mouth = Crush + Saliva","Stomach = Acid + Churn","Small Intestine = Absorb Food into Blood","Large Intestine = Absorb Water","Order: Mouth → Stomach → Small → Large"],
+    quiz: [
+      {q:"Digestion starts in?", opts:["Stomach","Mouth","Intestine"], ans:1},
+      {q:"Acid is in?", opts:["Mouth","Stomach","Large intestine"], ans:1},
+      {q:"Food enters blood in?", opts:["Small intestine","Large intestine","Oesophagus"], ans:0}
+    ]
+  },
+  "G10-BIO-004": {
+    title: "G10-BIO-004 - Respiration",
+    notes: ["Respiration = Making Energy","Aerobic: Glucose + Oxygen = Lots Energy","Anaerobic: Less Energy + Lactic Acid","Happens in Mitochondria","Lactic acid causes leg pain"],
+    quiz: [
+      {q:"Respiration makes?", opts:["Food","Energy","Oxygen"], ans:1},
+      {q:"Aerobic needs?", opts:["CO2","Oxygen","Water"], ans:1},
+      {q:"Anaerobic causes?", opts:["Lactic acid","Glucose","Oxygen"], ans:0}
+    ]
+  },
+  "G10-BIO-005": {
+    title: "G10-BIO-005 - Ecosystems & Food Webs",
+    notes: ["Producer = Plant makes food","Consumer = Animal eats","Decomposer = Fungi cleans","Energy lost at each step","Few lions because energy lost"],
+    quiz: [
+      {q:"Producer is?", opts:["Lion","Grass","Frog"], ans:1},
+      {q:"Food web is?", opts:["Many chains","One chain","One animal"], ans:0},
+      {q:"Decomposer is?", opts:["Snake","Fungi","Hawk"], ans:1}
+    ]
+  }
+};
+
+let currentCode = "G10-BIO-001";
+let currentQi = 0;
+let points = 120;
+let lang = "EN";
+
+function loadTopic(){
+  currentCode = document.getElementById("topicSelect").value;
+  currentQi = 0;
+  const t = TOPICS[currentCode];
+  document.getElementById("videoTitle").innerText = t.title;
+  document.getElementById("notesCode").innerText = currentCode;
+  document.getElementById("quizCode").innerText = currentCode;
+  document.getElementById("tutorCode").innerText = currentCode;
+  document.getElementById("notesList").innerHTML = t.notes.map(n=>`<li>${n}</li>`).join("");
+  renderQuiz();
+  showTab('notes');
+}
+
+function renderQuiz(){
+  const q = TOPICS[currentCode].quiz[currentQi];
+  document.getElementById("quizQ").innerText = `Q${currentQi+1}/3: ${q.q}`;
+  document.getElementById("quizFeedback").innerText = "";
+  document.getElementById("confetti").style.display = "none";
+  document.getElementById("quizOpts").innerHTML = q.opts.map((o,i)=>`<button class="quiz-opt" onclick="checkAns(this,${i})">${o}</button>`).join("");
+}
+
+function checkAns(btn, i){
+  const q = TOPICS[currentCode].quiz[currentQi];
+  const all = document.querySelectorAll(".quiz-opt");
+  all.forEach(b=>b.disabled=true);
+  if(i===q.ans){
+    btn.classList.add("correct");
+    document.getElementById("quizFeedback").innerText = "✅ Correct! +20 Points";
+    document.getElementById("confetti").style.display = "block";
+    points += 20;
+    document.getElementById("points").innerText = points;
+  } else {
+    btn.classList.add("wrong");
+    all[q.ans].classList.add("correct");
+    document.getElementById("quizFeedback").innerText = "❌ Wrong. Correct answer is highlighted. Try next!";
+  }
+}
+
+function nextQuiz(){
+  currentQi++;
+  if(currentQi >= TOPICS[currentCode].quiz.length) currentQi = 0;
+  renderQuiz();
+}
+
+function showTab(tab){
+  document.getElementById("notesCard").classList.toggle("hidden", tab!=="notes");
+  document.getElementById("quizCard").classList.toggle("hidden", tab!=="quiz");
+  document.getElementById("tutorCard").classList.toggle("hidden", tab!=="tutor");
+  document.getElementById("tabNotes").classList.toggle("active", tab==="notes");
+  document.getElementById("tabQuiz").classList.toggle("active", tab==="quiz");
+  document.getElementById("tabTutor").classList.toggle("active", tab==="tutor");
+}
+
+function toggleLang(){
+  lang = lang==="EN" ? "SW" : "EN";
+  alert(lang==="SW" ? "Swahili mode ON: Sasa tunaelezea kwa Kiswahili" : "English mode ON");
+}
+
+function upgrade(){
+  alert("Upgrade to Premium KES 350/month\n\n1. Go to M-Pesa\n2. Pay to Till (ask admin)\n3. Send screenshot on WhatsApp\n4. We activate you in 5 mins");
+}
+
+function askWhatsApp(){
+  const msg = encodeURIComponent(`Hello, I need help with ${currentCode} - ${TOPICS[currentCode].title}. I am Premium.`);
+  window.open(`https://wa.me/254700000000?text=${msg}`, "_blank");
+}
+
+loadTopic();
+</script>
+</body>
+</html>
