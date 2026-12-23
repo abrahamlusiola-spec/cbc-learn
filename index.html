@@ -1,302 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>CBC LEARN - Topic Page</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 10 Revision</title>
 <style>
-  @viewport{width:device-width; initial scale: 1.0;}
-  html { -webkit-text-size-adjust: 100%;}
-  <style>
-<style>
-  *{box-sizing:border-box;font-family:Arial,sans-serif}
-  body{margin:0;background:#f4f6f8;padding-bottom:80px}
-  .topbar{background:#0f766e;color:white;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
-  .topbar b{font-size:15px}
-  .points{background:#facc15;color:#000;padding:5px 10px;border-radius:20px;font-size:13px;font-weight:bold}
-  .container{padding:12px}
-  .topic-select{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;font-size:15px;background:white}
-  .video-box{background:#111;color:white;border-radius:14px;height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;margin-top:12px}
-  .video-box span{font-size:42px}
-  .video-box p{margin:6px 0 0;font-size:13px;opacity:.8}
-  .controls{display:flex;gap:8px;margin-top:10px}
-  .controls button{flex:1;padding:11px;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
-  .btn-green{background:#0f766e;color:white}
-  .btn-white{background:white;border:1px solid #ddd!important}
-  .btn-yellow{background:#facc15}
-  .tabs{display:flex;gap:8px;margin:14px 0}
-  .tabs button{flex:1;padding:11px;border:none;border-radius:10px;background:#e5e7eb;font-weight:bold;cursor:pointer}
-  .tabs button.active{background:#0f766e;color:white}
-  .card{background:white;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-  .card h3{margin:0 0 8px}
-  .card ul{margin:0;padding-left:18px;line-height:1.7}
-  .quiz-opt{width:100%;text-align:left;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;background:white;cursor:pointer;font-size:15px}
-  .quiz-opt.correct{background:#dcfce7;border-color:#16a34a}
-  .quiz-opt.wrong{background:#fee2e2;border-color:#dc2626}
-  .badge{display:inline-block;background:#fef3c7;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin:2px}
-  .locked{background:#fff7ed;border:1px dashed #f59e0b;padding:12px;border-radius:12px;text-align:center}
-  .pay-btn{width:100%;padding:14px;background:#16a34a;color:white;border:none;border-radius:12px;font-size:16px;font-weight:bold;margin-top:10px}
-  .hidden{display:none}
-  #confetti{font-size:28px;text-align:center;display:none}
+body{font-family:Arial,sans-serif;max-width:800px;margin:auto;padding:20px;background:#f5f7fa}
+select,button{width:100%;padding:12px;margin:10px 0;font-size:16px}
+.card{background:#fff;padding:20px;border-radius:10px;margin-top:15px}
 </style>
 </head>
 <body>
-
-<div class="topbar">
-  <b>← CBC LEARN</b>
-  <span class="points">⭐ <span id="points">120</span> 🔥 <span id="streak">3</span></span>
-</div>
-
-<div class="container">
-  <select id="topicSelect" class="topic-select" onchange="loadTopic()">
-    <option value="G10-BIO-001">G10-BIO-001 - Cell Structure</option>
-    <option value="G10-BIO-002">G10-BIO-002 - Photosynthesis</option>
-    <option value="G10-BIO-003">G10-BIO-003 - Digestive System</option>
-    <option value="G10-BIO-004">G10-BIO-004 - Respiration</option>
-    <option value="G10-BIO-005">G10-BIO-005 - Ecosystems & Food Webs</option>
-    <option value="G10-PHY-011">G10-PHY-011 - Measurement & Density</option>
-    <option value="G10-PHY-012">G10-PHY-012 - Forces & Motion</option>
-    <option value="G10-PHY-013">G10-PHY-013 - Pressure in Fluids</option>
-    <option value="G10-PHY-014">G10-PHY-014 - Electricity - Current & Voltage</option>
-    <option value="G10-PHY-015">G10-PHY-015 - Waves & Sound</option>
-  </select>
-<div class="video-box">
-    <span>▶️</span>
-    <b id="videoTitle">G10-BIO-001 - Cell Structure</b>
-    <p>Animated Whiteboard Video • 3:30 mins<br>Replace this box with your AI video file</p>
-  </div>
-
-  <div class="controls">
-    <button class="btn-white" onclick="alert('Paused')">⏸️ Pause</button>
-    <button class="btn-white" onclick="toggleLang()">EN | SW</button>
-    <button class="btn-white" onclick="alert('Downloaded for offline!')">⬇️ Download</button>
-  </div>
-
-  <div class="tabs">
-    <button id="tabNotes" class="active" onclick="showTab('notes')">📝 Notes</button>
-    <button id="tabQuiz" onclick="showTab('quiz')">🎮 Quiz</button>
-    <button id="tabTutor" onclick="showTab('tutor')">👩‍🏫 Tutor</button>
-  </div>
-
-  <div id="confetti">🎉 Correct! +20 Points 🎉</div>
-
-  <!-- NOTES -->
-  <div id="notesCard" class="card">
-    <h3>📝 Notes - <span id="notesCode">G10-BIO-001</span></h3>
-    <ul id="notesList"></ul>
-    <div style="margin-top:10px">
-      <span class="badge">🏆 Biology Star</span>
-      <span class="badge">🔥 3 Day Streak</span>
-    </div>
-  </div>
-
-  <!-- QUIZ -->
-  <div id="quizCard" class="card hidden">
-    <h3>🎮 Quiz - <span id="quizCode">G10-BIO-001</span></h3>
-    <p><b id="quizQ"></b></p>
-    <div id="quizOpts"></div>
-    <p id="quizFeedback" style="font-weight:bold"></p>
-    <button class="btn-yellow" style="width:100%;padding:12px;border:none;border-radius:10px;font-weight:bold" onclick="nextQuiz()">Next Question →</button>
-  </div>
-
-  <!-- TUTOR -->
-  <div id="tutorCard" class="card hidden">
-    <h3>👩‍🏫 Ask Tutor - <span id="tutorCode">G10-BIO-001</span></h3>
-    <div class="locked">
-      <b>Basic Plan (KES 200)</b><br>
-      You have videos + quizzes. Tutor is for Premium.<br>
-      <button class="pay-btn" onclick="upgrade()">Upgrade to Premium - KES 350/month</button>
-      <p style="font-size:12px">M-Pesa Till: Ask admin for Till Number</p>
-    </div>
-    <div style="margin-top:12px">
-      <button class="btn-green" style="width:100%;padding:12px;border:none;border-radius:10px" onclick="askWhatsApp()">💬 Ask via WhatsApp (Premium)</button>
-      <button class="btn-white" style="width:100%;padding:12px;border-radius:10px;margin-top:8px" onclick="alert('Tutor Email: tutor@cbc-learn.co.ke')">📧 Email Tutor</button>
-    </div>
-  </div>
-
-</div>
-
+<h1>Grade 10 Revision</h1>
+<select id="topicSelect">
+<option value="">-- Select Topic --</option>
+<option value="G10-BIO-001">Grade 10 Biology - Cell Biology</option>
+<option value="G10-BIO-002">Grade 10 Biology - Nutrition</option>
+<option value="G10-BIO-003">Grade 10 Biology - Transport</option>
+<option value="G10-BIO-004">Grade 10 Biology - Respiration</option>
+<option value="G10-BIO-005">Grade 10 Biology - Ecology</option>
+<option value="G10-PHY-011">Grade 10 Physics - Pressure</option>
+<option value="G10-PHY-012">Grade 10 Physics - Moments</option>
+<option value="G10-PHY-013">Grade 10 Physics - Waves</option>
+<option value="G10-PHY-014">Grade 10 Physics - Electrostatics</option>
+<option value="G10-PHY-015">Grade 10 Physics - Current Electricity</option>
+<option value="G10-CHE-001">Grade 10 Chemistry - Introduction to Chemistry</option>
+<option value="G10-MAT-001">Grade 10 Core Maths - Real Numbers</option>
+<option value="G10-ENG-001">Grade 10 English - Grammar</option>
+<option value="G10-KIS-001">Grade 10 Kiswahili - Sarufi</option>
+</select>
+<div id="content"></div>
 <script>
-const TOPICS = {
-  "G10-BIO-001": {
-    title: "G10-BIO-001 - Cell Structure",
-    notes: ["Cell = Building Block of Life","Nucleus = Boss - Controls everything","Mitochondria = Power - Gives energy","Membrane = Gate - Controls entry","Plant cell has Chloroplast + Big Vacuole"],
-    quiz: [
-      {q:"Which part controls the cell?", opts:["Mitochondria","Nucleus","Membrane"], ans:1},
-      {q:"Which part gives energy?", opts:["Nucleus","Mitochondria","Vacuole"], ans:1},
-      {q:"Which part is only in plant cell?", opts:["Nucleus","Chloroplast","Membrane"], ans:1}
-    ]
-  },
-  "G10-BIO-002": {
-    title: "G10-BIO-002 - Photosynthesis",
-    notes: ["PHOTO = Light, SYNTHESIS = Making","Needs: Sunlight + Water + CO2","Happens in Chloroplast in Leaf","Produces: Glucose + Oxygen","You give CO2, Plant gives Oxygen"],
-    quiz: [
-      {q:"Photosynthesis happens in?", opts:["Root","Leaf","Stem"], ans:1},
-      {q:"Plant needs which gas?", opts:["Oxygen","CO2","Nitrogen"], ans:1},
-      {q:"Product for humans?", opts:["Glucose","Oxygen","Water"], ans:1}
-    ]
-  },
-  "G10-BIO-003": {
-    title: "G10-BIO-003 - Digestive System",
-    notes: ["Mouth = Crush + Saliva","Stomach = Acid + Churn","Small Intestine = Absorb Food into Blood","Large Intestine = Absorb Water","Order: Mouth → Stomach → Small → Large"],
-    quiz: [
-      {q:"Digestion starts in?", opts:["Stomach","Mouth","Intestine"], ans:1},
-      {q:"Acid is in?", opts:["Mouth","Stomach","Large intestine"], ans:1},
-      {q:"Food enters blood in?", opts:["Small intestine","Large intestine","Oesophagus"], ans:0}
-    ]
-  },
-  "G10-BIO-004": {
-    title: "G10-BIO-004 - Respiration",
-    notes: ["Respiration = Making Energy","Aerobic: Glucose + Oxygen = Lots Energy","Anaerobic: Less Energy + Lactic Acid","Happens in Mitochondria","Lactic acid causes leg pain"],
-    quiz: [
-      {q:"Respiration makes?", opts:["Food","Energy","Oxygen"], ans:1},
-      {q:"Aerobic needs?", opts:["CO2","Oxygen","Water"], ans:1},
-      {q:"Anaerobic causes?", opts:["Lactic acid","Glucose","Oxygen"], ans:0}
-    ]
-  },
-  "G10-BIO-005": {
-    title: "G10-BIO-005 - Ecosystems & Food Webs",
-    notes: ["Producer = Plant makes food","Consumer = Animal eats","Decomposer = Fungi cleans","Energy lost at each step","Few lions because energy lost"],
-    quiz: [
-      {q:"Producer is?", opts:["Lion","Grass","Frog"], ans:1},
-      {q:"Food web is?", opts:["Many chains","One chain","One animal"], ans:0},
-      {q:"Decomposer is?", opts:["Snake","Fungi","Hawk"], ans:1}
-      ]
-      ],
-      "G10-PHY-011": {
-title: "G10-PHY-011 - Measurement & Density",
-notes: ["Density = Mass / Volume","SI unit: kg/m3, lab unit: g/cm3","Water density = 1 g/cm3, sinks if higher"],
-quiz: [
-{q:"Density formula?", opts:["Mass x Volume","Mass / Volume","Volume / Mass"], ans:1},
-{q:"Mass 90g, Volume 30cm3, density?", opts:["3 g/cm3","120 g/cm3","0.3 g/cm3"], ans:0},
-{q:"Which floats in water?", opts:["Density 1.2","Density 2.0","Density 0.8"], ans:2}
-]
-},
-"G10-PHY-012": {
-title: "G10-PHY-012 - Forces & Motion",
-notes: ["Force = push or pull, unit Newton","F = ma","Friction opposes motion"],
-quiz: [
-{q:"Unit of force?", opts:["Joule","Newton","Watt"], ans:1},
-{q:"F=30N, m=6kg, a=?", opts:["5 m/s2","180 m/s2","0.2 m/s2"], ans:0},
-{q:"Friction does?", opts:["Speeds up","Opposes motion","Creates mass"], ans:1}
-]
-},
-"G10-PHY-013": {
-title: "G10-PHY-013 - Pressure in Fluids",
-notes: ["Pressure = Force / Area","Liquid pressure P = density x g x h","Pressure increases with depth"],
-quiz: [
-{q:"Pressure formula?", opts:["F x A","F / A","A / F"], ans:1},
-{q:"Pressure at 5m in water? g=10", opts:["5000 Pa","50000 Pa","500 Pa"], ans:1},
-{q:"Dam thick at bottom because?", opts:["Less pressure","More pressure","Looks good"], ans:1}
-]
-},
-"G10-PHY-014": {
-title: "G10-PHY-014 - Electricity Current & Voltage",
-notes: ["Current = flow of charge, unit Ampere","Ammeter in series, Voltmeter in parallel","Ohm's Law: V = IR"],
-quiz: [
-{q:"Ammeter connected in?", opts:["Parallel","Series","Outside"], ans:1},
-{q:"I=3A, R=4 ohms, V=?", opts:["7V","12V","0.75V"], ans:1},
-{q:"Unit of current?", opts:["Volt","Ohm","Ampere"], ans:2}
-]
-},
-"G10-PHY-015": {
-title: "G10-PHY-015 - Waves & Sound",
-notes: ["Waves transfer energy not matter","v = f x wavelength","Sound needs medium, light does not"],
-quiz: [
-{q:"Wave speed formula?", opts:["f / wavelength","f x wavelength","f + wavelength"], ans:1},
-{q:"f=10Hz, wavelength=2m, v=?", opts:["20 m/s","5 m/s","12 m/s"], ans:0},
-{q:"Sound in vacuum?", opts:["Yes fast","No","Only loud"], ans:1}
-]
-},
-"G10-CHE-001": { title:"Introduction to Chemistry", notes:["Chemistry is the study of matter and its changes"], quiz:[
-{q:"Chemistry is the study of?", opts:["Matter","Stars","Plants"], ans:0}
-]
-},
-"G10-MAT-001": { title:"Real Numbers", notes:["Real numbers include rational and irrational numbers"], quiz:[
-{q:"Which is irrational?", opts:["2","1/2","√2"], ans:2}
-]
-},
-"G10-ENG-001": { title:"Grammar", notes:["A noun is a naming word"], quiz:[
-{q:"Which is a noun?", opts:["Run","Book","Quickly"], ans:1}
-]
-},
-"G10-KIS-001": { title:"Sarufi", notes:["Nomino ni jina la mtu, mahali au kitu"], quiz:[
-{q:"Nomino ni ipi?", opts:["Kukimbia","Kitabu","Haraka"], ans:1}
-]
-}
+const DATA = {
+"G10-BIO-001":{title:"Cell Biology",notes:["Cell is basic unit of life","Mitochondria produces energy","Nucleus controls activities","Chloroplast for photosynthesis","Membrane controls entry/exit","Ribosome makes proteins","Vacuole stores substances","Cell wall gives shape in plants"],quiz:[
+{q:"Powerhouse of cell?",opts:["Nucleus","Mitochondria","Ribosome"],ans:1},{q:"Basic unit of life?",opts:["Tissue","Organ","Cell"],ans:2},{q:"Controls cell activities?",opts:["Nucleus","Cytoplasm","Vacuole"],ans:0},{q:"Photosynthesis in?",opts:["Mitochondria","Chloroplast","Nucleus"],ans:1},{q:"Controls entry into cell?",opts:["Cell wall","Cell membrane","Ribosome"],ans:1},{q:"Makes proteins?",opts:["Ribosome","Vacuole","Nucleus"],ans:0},{q:"Found only in plant cells?",opts:["Membrane","Chloroplast","Cytoplasm"],ans:1},{q:"Stores cell sap?",opts:["Vacuole","Ribosome","Nucleus"],ans:0},{q:"Jelly-like substance in cell?",opts:["Cytoplasm","Cell wall","Chlorophyll"],ans:0},{q:"Group of similar cells is?",opts:["Organ","Tissue","System"],ans:1},{q:"Group of tissues is?",opts:["Cell","Organ","Organism"],ans:1},{q:"DNA is found in?",opts:["Nucleus","Vacuole","Membrane"],ans:0},{q:"Plant cell wall made of?",opts:["Protein","Cellulose","Starch"],ans:1},{q:"Smallest living unit?",opts:["Atom","Cell","Tissue"],ans:1},{q:"Animal cells have no?",opts:["Nucleus","Cell wall","Membrane"],ans:1}]},
+"G10-BIO-002":{title:"Nutrition",notes:["Photosynthesis needs sunlight, water, CO2","Glucose made in leaves","Oxygen released","Starch is stored food","Minerals needed for growth"],quiz:[
+{q:"Photosynthesis occurs in?",opts:["Root","Leaf","Stem"],ans:1},{q:"Gas needed?",opts:["Oxygen","CO2","Nitrogen"],ans:1},{q:"Gas released?",opts:["CO2","Oxygen","Hydrogen"],ans:1},{q:"Product is?",opts:["Glucose","Protein","Fat"],ans:0},{q:"Test for starch?",opts:["Benedict","Iodine","Biuret"],ans:1},{q:"Green pigment is?",opts:["Chlorophyll","Melanin","Haemoglobin"],ans:0},{q:"Water absorbed by?",opts:["Leaf","Root hairs","Stem"],ans:1},{q:"CO2 enters leaf through?",opts:["Stomata","Xylem","Phloem"],ans:0},{q:"Test for glucose?",opts:["Iodine","Benedict","Biuret"],ans:1},{q:"Test for protein?",opts:["Biuret","Iodine","Ethanol"],ans:0},{q:"Test for fats?",opts:["Iodine","Ethanol emulsion","Benedict"],ans:1},{q:"Iodine turns blue-black with?",opts:["Glucose","Starch","Protein"],ans:1},{q:"Benedict turns brick-red with?",opts:["Reducing sugar","Starch","Fat"],ans:0},{q:"Vitamin C prevents?",opts:["Scurvy","Rickets","Anaemia"],ans:0},{q:"Iron is needed to make?",opts:["Bones","Haemoglobin","Teeth"],ans:1}]},
+"G10-BIO-003":{title:"Transport",notes:["Xylem carries water up","Phloem carries food","Heart pumps blood","Arteries away from heart","Veins to heart","Capillaries for exchange"],quiz:[
+{q:"Xylem carries?",opts:["Food","Water","Air"],ans:1},{q:"Phloem carries?",opts:["Food","Water","Oxygen"],ans:0},{q:"Arteries carry blood?",opts:["To heart","Away from heart","To lungs only"],ans:1},{q:"Veins carry blood?",opts:["Away from heart","To heart","To leaves"],ans:1},{q:"Pumps blood?",opts:["Liver","Heart","Lung"],ans:1},{q:"Smallest blood vessels?",opts:["Arteries","Veins","Capillaries"],ans:2},{q:"Carries oxygen in blood?",opts:["Plasma","Red blood cells","Platelets"],ans:1},{q:"Helps blood clot?",opts:["Platelets","Plasma","White cells"],ans:0},{q:"Fights disease?",opts:["Red cells","White cells","Platelets"],ans:1},{q:"Transpiration is loss of?",opts:["Food","Water vapour","Oxygen"],ans:1},{q:"Heart has how many chambers?",opts:["2","3","4"],ans:2},{q:"Largest artery is?",opts:["Vena cava","Aorta","Pulmonary vein"],ans:1},{q:"Valves prevent?",opts:["Clotting","Backflow","Pressure"],ans:1},{q:"Plasma is mainly?",opts:["Water","Cells","Protein"],ans:0},{q:"Root pressure helps move?",opts:["Food","Water","Air"],ans:1}]},
+"G10-BIO-004":{title:"Respiration",notes:["Releases energy from glucose","Aerobic needs oxygen","Anaerobic needs no oxygen","Products: CO2, water, energy"],quiz:[
+{q:"Respiration releases?",opts:["Energy","Water","Light"],ans:0},{q:"Aerobic needs?",opts:["CO2","Oxygen","Nitrogen"],ans:1},{q:"Anaerobic means?",opts:["With oxygen","Without oxygen","With light"],ans:1},{q:"Occurs in?",opts:["Nucleus","Mitochondria","Chloroplast"],ans:1},{q:"Product of aerobic?",opts:["CO2","Glucose","Starch"],ans:0},{q:"Breathing is also called?",opts:["Ventilation","Digestion","Excretion"],ans:0},{q:"Gas exchange in lungs in?",opts:["Bronchi","Alveoli","Trachea"],ans:1},{q:"Anaerobic in muscles produces?",opts:["Lactic acid","Glucose","Oxygen"],ans:0},{q:"Energy currency of cell?",opts:["DNA","ATP","RNA"],ans:1},{q:"Lime water turns milky with?",opts:["Oxygen","CO2","Nitrogen"],ans:1},{q:"Diaphragm helps in?",opts:["Digestion","Breathing","Circulation"],ans:1},{q:"Inhaled air has more?",opts:["CO2","Oxygen","Water"],ans:1},{q:"Exhaled air has more?",opts:["Oxygen","CO2","Nitrogen"],ans:1},{q:"Yeast anaerobic respiration makes?",opts:["Ethanol","Lactic acid","Glucose"],ans:0},{q:"Respiration is a?",opts:["Physical change","Chemical reaction","Nuclear reaction"],ans:1}]},
+"G10-BIO-005":{title:"Ecology",notes:["Producers make food","Consumers eat organisms","Decomposers break dead matter","Food chain shows feeding"],quiz:[
+{q:"Decomposer is?",opts:["Snake","Fungi","Hawk"],ans:1},{q:"Producer is?",opts:["Grass","Goat","Lion"],ans:0},{q:"Primary consumer eats?",opts:["Plants","Meat","Dead matter"],ans:0},{q:"Food chain starts with?",opts:["Consumer","Producer","Decomposer"],ans:1},{q:"Ecology is study of?",opts:["Cells","Environment","Rocks"],ans:1},{q:"Herbivore eats?",opts:["Plants","Meat","Both"],ans:0},{q:"Carnivore eats?",opts:["Plants","Meat","Dead matter"],ans:1},{q:"Omnivore eats?",opts:["Plants only","Meat only","Both"],ans:2},{q:"Habitat is?",opts:["Where organism lives","What it eats","How it moves"],ans:0},{q:"Predator is animal that?",opts:["Is eaten","Hunts others","Eats plants"],ans:1},{q:"Prey is animal that?",opts:["Hunts","Is eaten","Eats plants"],ans:1},{q:"Population is?",opts:["One organism","Same species in area","All species"],ans:1},{q:"Community is?",opts:["All populations","One population","Non-living things"],ans:0},{q:"Ecosystem includes?",opts:["Living only","Non-living only","Living and non-living"],ans:2},{q:"Competition is for?",opts:["Food and space","Fun","Sleep"],ans:0}]},
+"G10-PHY-011":{title:"Pressure",notes:["Pressure = Force / Area"],quiz:[{q:"Unit of pressure?",opts:["Newton","Pascal","Joule"],ans:1}]},
+"G10-PHY-012":{title:"Moments",notes:["Moment = Force x distance"],quiz:[{q:"Moment =?",opts:["Force x distance","Force/area","Mass x volume"],ans:0}]},
+"G10-PHY-013":{title:"Waves",notes:["Wave transfers energy"],quiz:[{q:"Unit of frequency?",opts:["Metre","Hertz","Second"],ans:1}]},
+"G10-PHY-014":{title:"Electrostatics",notes:["Like charges repel"],quiz:[{q:"Like charges?",opts:["Attract","Repel","Neutralise"],ans:1}]},
+"G10-PHY-015":{title:"Current Electricity",notes:["V = IR"],quiz:[{q:"Unit of current?",opts:["Volt","Ohm","Ampere"],ans:2}]},
+"G10-CHE-001":{title:"Introduction to Chemistry",notes:["Study of matter"],quiz:[{q:"Chemistry is study of?",opts:["Matter","Stars","Plants"],ans:0}]},
+"G10-MAT-001":{title:"Real Numbers",notes:["Rational and irrational numbers"],quiz:[{q:"Which is irrational?",opts:["2","1/2","√2"],ans:2}]},
+"G10-ENG-001":{title:"Grammar",notes:["Noun is naming word"],quiz:[{q:"Which is a noun?",opts:["Run","Book","Quickly"],ans:1}]},
+"G10-KIS-001":{title:"Sarufi",notes:["Nomino ni jina"],quiz:[{q:"Nomino ni ipi?",opts:["Kukimbia","Kitabu","Haraka"],ans:1}]}
 };
-
-let currentCode = "G10-BIO-001";
-let currentQi = 0;
-let points = 120;
-let lang = "EN";
-
-function loadTopic(){
-  currentCode = document.getElementById("topicSelect").value;
-  currentQi = 0;
-  const t = TOPICS[currentCode];
-  document.getElementById("videoTitle").innerText = t.title;
-  document.getElementById("notesCode").innerText = currentCode;
-  document.getElementById("quizCode").innerText = currentCode;
-  document.getElementById("tutorCode").innerText = currentCode;
-  document.getElementById("notesList").innerHTML = t.notes.map(n=>`<li>${n}</li>`).join("");
-  renderQuiz();
-  showTab('notes');
-}
-
-function renderQuiz(){
-  const q = TOPICS[currentCode].quiz[currentQi];
-  document.getElementById("quizQ").innerText = `Q${currentQi+1}/3: ${q.q}`;
-  document.getElementById("quizFeedback").innerText = "";
-  document.getElementById("confetti").style.display = "none";
-  document.getElementById("quizOpts").innerHTML = q.opts.map((o,i)=>`<button class="quiz-opt" onclick="checkAns(this,${i})">${o}</button>`).join("");
-}
-
-function checkAns(btn, i){
-  const q = TOPICS[currentCode].quiz[currentQi];
-  const all = document.querySelectorAll(".quiz-opt");
-  all.forEach(b=>b.disabled=true);
-  if(i===q.ans){
-    btn.classList.add("correct");
-    document.getElementById("quizFeedback").innerText = "✅ Correct! +20 Points";
-    document.getElementById("confetti").style.display = "block";
-    points += 20;
-    document.getElementById("points").innerText = points;
-  } else {
-    btn.classList.add("wrong");
-    all[q.ans].classList.add("correct");
-    document.getElementById("quizFeedback").innerText = "❌ Wrong. Correct answer is highlighted. Try next!";
-  }
-}
-
-function nextQuiz(){
-  currentQi++;
-  if(currentQi >= TOPICS[currentCode].quiz.length) currentQi = 0;
-  renderQuiz();
-}
-
-function showTab(tab){
-  document.getElementById("notesCard").classList.toggle("hidden", tab!=="notes");
-  document.getElementById("quizCard").classList.toggle("hidden", tab!=="quiz");
-  document.getElementById("tutorCard").classList.toggle("hidden", tab!=="tutor");
-  document.getElementById("tabNotes").classList.toggle("active", tab==="notes");
-  document.getElementById("tabQuiz").classList.toggle("active", tab==="quiz");
-  document.getElementById("tabTutor").classList.toggle("active", tab==="tutor");
-}
-
-function toggleLang(){
-  lang = lang==="EN" ? "SW" : "EN";
-  alert(lang==="SW" ? "Swahili mode ON: Sasa tunaelezea kwa Kiswahili" : "English mode ON");
-}
-
-function upgrade(){
-  alert("Upgrade to Premium KES 350/month\n\n1. Go to M-Pesa\n2. Pay to Till (ask admin)\n3. Send screenshot on WhatsApp\n4. We activate you in 5 mins");
-}
-
-function askWhatsApp(){
-  const msg = encodeURIComponent(`Hello, I need help with ${currentCode} - ${TOPICS[currentCode].title}. I am Premium.`);
-  window.open(`https://wa.me/254700000000?text=${msg}`, "_blank");
-}
-
-loadTopic();
+const select=document.getElementById("topicSelect"),content=document.getElementById("content");
+select.addEventListener("change",()=>{const item=DATA[select.value];if(!item){content.innerHTML="";return;}
+let html=`<div class="card"><h2>${item.title}</h2><ul>`;item.notes.forEach(n=>html+=`<li>${n}</li>`);html+=`</ul><h3>Quiz (${item.quiz.length} questions)</h3>`;
+item.quiz.forEach((q,i)=>{html+=`<p><b>${i+1}. ${q.q}</b></p>`;q.opts.forEach((opt,j)=>{html+=`<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label><br>`;});});
+html+=`<button onclick="checkAnswers('${select.value}')">Check Answers</button><p id="result"></p></div>`;content.innerHTML=html;});
+function checkAnswers(code){const item=DATA[code];let s=0;item.quiz.forEach((q,i)=>{const c=document.querySelector(`input[name="q${i}"]:checked`);if(c&&Number(c.value)===q.ans)s++;});document.getElementById("result").textContent=`Score: ${s} / ${item.quiz.length}`;}
 </script>
 </body>
 </html>
